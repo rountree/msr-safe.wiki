@@ -1,4 +1,4 @@
-![Virtualbox at startup](file:///home/rountree/Pictures/virtualbox01.png)
+![Virtualbox at startup](./Pictures/virtualbox01.png)
 ### vm creation
 * Assuming bridged network.
 * v0 has ip 192.168.1.112
