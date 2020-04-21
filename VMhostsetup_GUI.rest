@@ -1,10 +1,8 @@
 .. _VMhostsetupGUI:
-**************************
+==========================
 Host-side VirtualBox Setup
-**************************
+==========================
 
-Setting up VirtualBox on the workstation (Solvent)
-**************************************************
 VirtualBox allows several different kinds of networking.  NAT is the default, which allows the VM to reach the internet but
 does not allow the host to ssh into the vm without using port forwarding.  To give our VMs a static IP address, we add on
 Host-Only networking.  The first step in doing so is setting up a loopback device on the host machine.  Using the GUI, that
