@@ -3,23 +3,23 @@
 Welcome to the msr-safe wiki!
 
 * Continuous Integration
-** VirtualBox Setup
-*** Host Setup (GUI)
-*** Generic VM Setup
-*** Distro-specific setup
-**** Ubuntu
-***** 20.04 (Focal Fossa) Server Beta
-***** 18.04.4 (Bionic Beaver) Server
-***** 16.04.6 (Xenial Xerus) Server
-***** 14.04.6 (Trusty Tahr) Server
-***** 12.04.5 (Precise Pangolin) Server
-**** Centos 
-***** 8.1.1911
-***** 7
-***** 6.10
-**** openSUSE
-***** Leap-15.2
-***** Leap-15.1
+	* VirtualBox Setup
+		* Host Setup (GUI)
+		* Generic VM Setup
+		* Distro-specific setup
+			* Ubuntu
+			   * 20.04 (Focal Fossa) Server Beta
+			   * 18.04.4 (Bionic Beaver) Server
+			   * 16.04.6 (Xenial Xerus) Server
+			   * 14.04.6 (Trusty Tahr) Server
+			   * 12.04.5 (Precise Pangolin) Server
+			* Centos 
+			   * 8.1.1911
+			   * 7
+			   * 6.10
+			* openSUSE
+			   * Leap-15.2
+			   * Leap-15.1
 
 ****************************************************************************************
 Continuous Integration for Linux Kernel Modules in a Secure Environment Using VirtualBox
