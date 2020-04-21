@@ -1,11 +1,29 @@
+.. msrsafe:
+
 Welcome to the msr-safe wiki!
+
+* Continuous Integration
+** VirtualBox Setup
+*** Host Setup (GUI)
+*** Generic VM Setup
+*** Distro-specific setup
+**** Ubuntu
+***** 20.04 (Focal Fossa) Server Beta
+***** 18.04.4 (Bionic Beaver) Server
+***** 16.04.6 (Xenial Xerus) Server
+***** 14.04.6 (Trusty Tahr) Server
+***** 12.04.5 (Precise Pangolin) Server
+**** Centos 
+***** 8.1.1911
+***** 7
+***** 6.10
+**** openSUSE
+***** Leap-15.2
+***** Leap-15.1
 
 ****************************************************************************************
 Continuous Integration for Linux Kernel Modules in a Secure Environment Using VirtualBox
 ****************************************************************************************
-
-
-
 
 Here's what we want to accomplish:
 
@@ -111,6 +129,18 @@ Click on Settings again (as clicking on OK above closes the window) and then cli
 
 
 .. image:: Screenshots/SettingsNetwork_Initial.png
+
+Adapter 1 defaults to NAT and being enabled.  That's what we want.  Click on the Adapter 2 tab and then click on the 
+"Enable Network Adapter" checkbox.  Select "Host-only Adapter" from the "Attached to:" drop-down menu.  The "Name" field
+will be populated with the named Host Adapter we set up earlier.
+
+.. image:: Screenshots/SettingsNetwork_Final.png
+
+Click ok.  At this point we're ready to boot the machine from our virtual CD-ROM.  Click on Start.
+
+
+
+
 
 .. image:: Screenshots/netplan.png
 
