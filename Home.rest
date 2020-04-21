@@ -1,6 +1,6 @@
-*****************************
+=============================
 Welcome to the msr-safe wiki!
-*****************************
+=============================
 
 * Continuous Integration
 	* VirtualBox Setup
