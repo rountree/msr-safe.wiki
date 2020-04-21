@@ -1,11 +1,9 @@
-.. msrsafe:
-
 Welcome to the msr-safe wiki!
 
 * Continuous Integration
 	* VirtualBox Setup
 		* `VM Host Setup <https://github.com/rountree/msr-safe/wiki/VMhostsetup_GUI>`_
-		* Generic VM Setup
+		* `Generic VM Setup <https://github.com/rountree/msr-safe/wiki/VMgenericwsetup>`_
 		* Distro-specific setup
 			* Ubuntu
 			   * 20.04 (Focal Fossa) Server Beta
