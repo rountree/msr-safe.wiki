@@ -53,7 +53,7 @@ something like:
    ...
    9: vboxnet0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
        link/ether 0a:00:27:00:00:00 brd ff:ff:ff:ff:ff:ff
-   rountree@Solvent:/$ 
+   rountree@Solvent:/$
 
 Note that the link is currently down.
 
@@ -63,16 +63,54 @@ Note that the link is currently down.
 Ubuntu 20.04 Focal Fossa (beta) Server Version
 ##############################################
 
-
-
 iso available here `<http://releases.ubuntu.com/20.04/ubuntu-20.04-beta-live-server-amd64.iso>`_
 
 Note this is a beta release.  Once the official release happens this link will no longer work.
 Also note this is the server version.
 
+Starting from the VirtualBox Manager:
+
+.. image:: Screenshots/VirtualBoxManager_Initial.png
+
+Click on New.
+
+.. image:: Screenshots/CreateVM_Initial.png
+
+Fill in the blanks to suit.
+
+.. image:: Screenshots/CreateVM_Completed.png
+
+Click on Create.  The next screen concerns creating the hard disk.
+
+.. image:: Screenshots/CreateVirtualHD.png
+
+The default values are fine.  Click on Create.
+
+At this point we have a working virtual machine that, were we to fire it up, would discover that no bootable media was available.
+So let's attach some.  We start off on this screen:
+
+.. image:: Screenshots/VirtualBoxManager_PostCreate.png
+
+Click on Settings.
+
+.. image:: Screenshots/SettingsGeneral_Initial.png
+
+Click on Storage.
+
+.. image:: Screenshots/SettingsStorage_Initial.png
+
+Under "Controller:IDE" there should be a CD-ROM icon labelled "Empty".  Click on that.  Its attributes appear on the right.
+Click on the CDROM icon in Attributes and choose the appropriate ISO file.  That information will replace the "Empty" in the 
+Storage Device column.  Next, check the "Live CD/DVD" box in the Attributes column.  Then click Ok.  The screen should look like
+this just prior to clicking on Ok.
 
 
+.. image:: Screenshots/SettingsStorage_Final.png
 
+Click on Settings again (as clicking on OK above closes the window) and then click on Network.
+
+
+.. image:: Screenshots/SettingsNetwork_Initial.png
 
 .. image:: Screenshots/netplan.png
 
