@@ -1,2 +1,6 @@
 Welcome to the msr-safe wiki!
 
+.. image:: Screenshots/netplan.png
+
+
+
