@@ -1,4 +1,4 @@
-.. _VMhostsetupGUI:
+.. VMhostsetup_GUI 
 ==========================
 Host-side VirtualBox Setup
 ==========================
