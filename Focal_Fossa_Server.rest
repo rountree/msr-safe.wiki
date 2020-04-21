@@ -1,118 +1,89 @@
-Welcome to the msr-safe wiki!
+===================================================
+Virtual Machine Setup for Focal Fossa Server (Beta)
+===================================================
 
-****************************************************************************************
-Continuous Integration for Linux Kernel Modules in a Secure Environment Using VirtualBox
-****************************************************************************************
+You've configured the host-only network on the host, you've pointed virtualbox to the
+(still beta) Focal Fossa Server ISO image, you've added a second network adapter to the
+virtual machine we're about to create, and now it's time to click the big green Start
+arrow.
 
+.. image:: Screenshots/FocalFossa01.png
 
+Doing so will open a new terminal window showing the initial boot process and, eventually,
+the sequence of installation screens.  For readers who have installed Ubuntu dozens or
+hundreds of times, the only information of interest here might be the network configuration.
+For readers new to Ubuntu and Linux, I've included each screen in turn.  Note that the
+desktop ISO images have a very different (and friendlier) installation process.
 
+.. image:: Screenshots/FocalFossa01.png
 
-Here's what we want to accomplish:
+Assuming you prefer English, just hit Enter.
 
-* Set up the virtual machine based on this release of this distro using the Oracle VM VirtualBox Manager GUI.
-* Get both NAT and host-only networking.  The former allows easier setup on my less-secure workstation.  The latter allows a fixed IP address to be used on a machine behind a bastion host where we do our continuous integration builds.
-* Install the minimum number of package needed for an msr-safe build and test cycle.
-* Demonstrate how to move the vm behind the bastion host and then use the VirtualBox command line interface to set up execution there.
-* Show how to set up ssh keys to allow automated github updates and build scripts.
+.. image:: Screenshots/FocalFossa02.png
 
-Assumptions:
+Choose to upgrade the installer.
 
-* VirtualBox is already installed on the workstation and bastion host.
-* A modest amount of familiarity with the Linux environment.
+.. image:: Screenshots/FocalFossa03.png
 
-Setting up VirtualBox on the workstation (Solvent)
-**************************************************
-VirtualBox allows several different kinds of networking.  NAT is the default, which allows the VM to reach the internet but
-does not allow the host to ssh into the vm without using port forwarding.  To give our VMs a static IP address, we add on
-Host-Only networking.  The first step in doing so is setting up a loopback device on the host machine.  Using the GUI, that
-procedure looks like this.
+Choose your keyboard.
 
-Here is what the VirtualBox Manager looks like when started for the first time.
+.. image:: Screenshots/FocalFossa04.png
 
-.. image:: Screenshots/VirtualBoxManager_Initial.png
+We're now ready to configure the network.  This is the initial screen.
 
-Use CTRL+H (or File->Host Network Manager) to bring up this window.  (Note the VirtualBox documentation describes an older
-interface that no longer exists.)
+.. image:: Screenshots/FocalFossa05.png
 
+Use the arrow keys to highlight the enp0s8 device.
 
-.. image:: Screenshots/HostNetworkManager_Initial.png
+.. image:: Screenshots/FocalFossa06.png
 
-Click on Create.  That gives us a host-side network device with the name vboxnet0.
+Hit Enter and select Edit IPv4.
 
-.. image:: Screenshots/HostNetworkManager_PostCreate.png
+.. image:: Screenshots/FocalFossa07.png
 
-Click on Properties.  The DHCP Server should NOT be enabled.  Note that the field "IPv4 Address" (192.168.56.1) describes
-the address of the host machine as seen from the VM.  This address will be shared across all VMs.
+Hit Enter again to bring up the selection dialog.
 
-.. image:: Screenshots/HostNetworkManager_Properties.png
+.. image:: Screenshots/FocalFossa08.png
 
-Click on Apply (if needed) and then Close.  Running ``ip address`` on the command line at this point on the host should give
-something like:
-::
-   rountree@Solvent:/$ ip address
-   ...
-   9: vboxnet0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
-       link/ether 0a:00:27:00:00:00 brd ff:ff:ff:ff:ff:ff
-   rountree@Solvent:/$
+Choose Manual.
 
-Note that the link is currently down.
+.. image:: Screenshots/FocalFossa09.png
 
+Fill in the subnet (192.168.56.0/24) and address (192.168.56.100), highlight Save, and hit Enter.
 
+.. image:: Screenshots/FocalFossa10.png
 
+And we're done with networking devices.
 
-Ubuntu 20.04 Focal Fossa (beta) Server Version
-##############################################
+.. image:: Screenshots/FocalFossa11.png
 
-iso available here `<http://releases.ubuntu.com/20.04/ubuntu-20.04-beta-live-server-amd64.iso>`_
+No changes need for the default (blank) proxy.
 
-Note this is a beta release.  Once the official release happens this link will no longer work.
-Also note this is the server version.
+.. image:: Screenshots/FocalFossa12.png
 
-Starting from the VirtualBox Manager:
+Default mirror is fine.
 
-.. image:: Screenshots/VirtualBoxManager_Initial.png
+.. image:: Screenshots/FocalFossa13.png
 
-Click on New.
+Default disk layout is fine.
 
-.. image:: Screenshots/CreateVM_Initial.png
+.. image:: Screenshots/FocalFossa14.png
 
-Fill in the blanks to suit.
+Default partitioning scheme is fine.
 
-.. image:: Screenshots/CreateVM_Completed.png
+.. image:: Screenshots/FocalFossa15.png
 
-Click on Create.  The next screen concerns creating the hard disk.
+And we're good to go!
 
-.. image:: Screenshots/CreateVirtualHD.png
+.. image:: Screenshots/FocalFossa16.png
 
-The default values are fine.  Click on Create.
+You'll probably want to customize this bit.
 
-At this point we have a working virtual machine that, were we to fire it up, would discover that no bootable media was available.
-So let's attach some.  We start off on this screen:
-
-.. image:: Screenshots/VirtualBoxManager_PostCreate.png
-
-Click on Settings.
-
-.. image:: Screenshots/SettingsGeneral_Initial.png
-
-Click on Storage.
-
-.. image:: Screenshots/SettingsStorage_Initial.png
-
-Under "Controller:IDE" there should be a CD-ROM icon labelled "Empty".  Click on that.  Its attributes appear on the right.
-Click on the CDROM icon in Attributes and choose the appropriate ISO file.  That information will replace the "Empty" in the 
-Storage Device column.  Next, check the "Live CD/DVD" box in the Attributes column.  Then click Ok.  The screen should look like
-this just prior to clicking on Ok.
+.. image:: Screenshots/FocalFossa17.png
 
 
-.. image:: Screenshots/SettingsStorage_Final.png
-
-Click on Settings again (as clicking on OK above closes the window) and then click on Network.
 
 
-.. image:: Screenshots/SettingsNetwork_Initial.png
-
-.. image:: Screenshots/netplan.png
 
 
 
