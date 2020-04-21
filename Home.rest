@@ -4,7 +4,7 @@ Welcome to the msr-safe wiki!
 
 * Continuous Integration
 	* VirtualBox Setup
-		* :ref:`VMhostsetupGUI`_
+		* :ref:`Host-side VirtualBox Setup`
 		* Generic VM Setup
 		* Distro-specific setup
 			* Ubuntu
