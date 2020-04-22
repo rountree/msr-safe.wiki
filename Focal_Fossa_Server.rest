@@ -15,8 +15,6 @@ hundreds of times, the only information of interest here might be the network co
 For readers new to Ubuntu and Linux, I've included each screen in turn.  Note that the
 desktop ISO images have a very different (and friendlier) installation process.
 
-.. image:: Screenshots/FocalFossa01.png
-
 Assuming you prefer English, just hit Enter.
 
 .. image:: Screenshots/FocalFossa02.png
@@ -81,9 +79,49 @@ You'll probably want to customize this bit.
 
 .. image:: Screenshots/FocalFossa17.png
 
+Check the box to install the OpenSSH server.
 
+.. image:: Screenshots/FocalFossa18.png
 
+No other software is necessary.
 
+.. image:: Screenshots/FocalFossa19.png
 
+At this point the installation proper begins.  After some amount of time you'll have the option to reboot.  This doesn't quite work
+as well as it could, but select that...
 
+.. image:: Screenshots/FocalFossa20.png
+
+It will error out as such:
+
+.. image:: Screenshots/FocalFossa21.png
+
+At this point we can pull the plug on the machine.  Closing the window will result in this dialog.
+
+.. image:: Screenshots/FocalFossa22.png
+
+Choose "Power off the machine" and click OK.
+
+We now need to remove the CD.  Back at the VirtualBox Manager click on Setting, then Storage.
+In the Storage Devices column, click on the ISO filename under Controller:IDE.  That will
+bring up the attributes of that device in the attributes column.
+
+.. image:: Screenshots/FocalFossa23.png
+
+Click on the CD-ROM icon and choose "Remove Disk from Virtual Drive" and then click OK.
+This should cause the Controller:IDE to read "Empty".
+
+.. image:: Screenshots/FocalFossa24.png
+
+One final chore in the GUI:  Let's make a clone of this VM so we don't need to walk through the installation process again.
+
+In the tools column, right-click on the entry for Ubuntu_20_04_Server_Beta and select "Clone".  Fill in the blanks as such:
+
+.. image:: Screenshots/FocalFossa25.png
+
+On the next screen, the default "Full Clone" is what we want.  Click "Clone".
+
+.. image:: Screenshots/FocalFossa26.png
+
+At this point we should be done with the GUI and the VirtualBox Manager window can be closed.
 
